@@ -42,6 +42,23 @@ jobs:
         name: test-results-node-${{ matrix.node-version }}
         path: test-results/
 
+  email-server:
+    name: Test temporary email server
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm audit --audit-level=moderate
+
   build:
     name: Build Project
     runs-on: ubuntu-latest
