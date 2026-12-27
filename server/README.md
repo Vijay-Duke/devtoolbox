@@ -13,6 +13,8 @@ A Hono.js-powered server providing Server-Sent Events (SSE) for real-time tempor
 
 ## Quick Start
 
+Use Node.js 22.13 or later on the 22.x line, or Node.js 24 or newer.
+
 ```bash
 # Install dependencies
 npm install

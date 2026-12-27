@@ -110,6 +110,9 @@ A fast, minimal, privacy-first collection of developer utilities in one place. N
 3. Or use browser menu: "Install DevToolbox"
 
 ### Self-Host
+
+Build the web app with Node.js 20.19+, 22.13+, or 24+. The optional email server requires Node.js 22.13+ on the 22.x line or 24+.
+
 ```bash
 # Clone the repository
 git clone https://github.com/Vijay-Duke/devtoolbox.git
@@ -123,7 +126,7 @@ npm run build-css
 
 # Serve with any static server
 npx serve .
-# or use Node.js built-in server (Node 18+)
+# or use http-server
 npx http-server .
 ```
 
