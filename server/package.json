@@ -5,17 +5,21 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch index.js",
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node --test"
   },
   "dependencies": {
-    "@hono/node-server": "^1.19.1",
-    "dompurify": "^3.3.1",
+    "@hono/node-server": "^2.2.0",
+    "dompurify": "^3.5.2",
     "dotenv": "^16.4.5",
-    "hono": "^4.12.1",
-    "jsdom": "^26.1.0",
+    "hono": "^4.13.28",
+    "jsdom": "^29.1.1",
     "uuid": "^11.1.1"
   },
   "description": "Temporary email server with SSE support for DevToolbox",
   "author": "DevToolbox",
-  "license": "ISC"
+  "license": "ISC",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  }
 }

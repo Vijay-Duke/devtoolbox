@@ -41,6 +41,7 @@ deploy.log
 .cache/
 .parcel-cache/
 .eslintcache
+.tgrep/
 
 # Agent OS development files
 .agent-os/

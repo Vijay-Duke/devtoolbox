@@ -5,6 +5,19 @@ import createDOMPurify from 'dompurify'
 const window = new JSDOM('').window
 const DOMPurify = createDOMPurify(window)
 
+// Validate each parsed image URL before DOMPurify serializes the message.
+// Never rewrite message text or unrelated attributes to filter images.
+const trustedImageDomains = ['imgur.com', 'gravatar.com', 'github.com']
+
+DOMPurify.addHook('uponSanitizeAttribute', (node, attribute) => {
+  if (attribute.attrName !== 'src') return
+
+  const url = URL.parse(attribute.attrValue)
+  attribute.keepAttr = node.nodeName === 'IMG' && url !== null &&
+    ['http:', 'https:'].includes(url.protocol) &&
+    trustedImageDomains.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain))
+})
+
 // Email content sanitization configuration
 const SANITIZE_CONFIG = {
   // Allow basic HTML formatting tags
@@ -17,7 +30,7 @@ const SANITIZE_CONFIG = {
   
   // Allow safe attributes
   ALLOWED_ATTR: [
-    'class', 'style', 'href', 'src', 'alt', 'title',
+    'class', 'href', 'src', 'alt', 'title',
     'width', 'height', 'colspan', 'rowspan'
   ],
   
@@ -52,24 +65,7 @@ export function sanitizeEmailHTML(htmlContent) {
   }
   
   try {
-    // First pass: Remove dangerous content
-    const sanitized = DOMPurify.sanitize(htmlContent, SANITIZE_CONFIG)
-    
-    // Second pass: Additional custom sanitization
-    return sanitized
-      // Remove any remaining javascript: or data: protocols
-      .replace(/(javascript|vbscript|data):/gi, '')
-      // Remove any remaining event handlers (more precise)
-      .replace(/\s+on\w+\s*=/gi, ' ')
-      // Limit external resource loading
-      .replace(/src\s*=\s*["']https?:\/\/[^"']*["']/gi, (match) => {
-        // Only allow images from trusted domains
-        const trustedDomains = ['imgur.com', 'gravatar.com', 'github.com']
-        if (trustedDomains.some(domain => match.includes(domain))) {
-          return match
-        }
-        return 'src="#"' // Block untrusted external resources
-      })
+    return DOMPurify.sanitize(htmlContent, SANITIZE_CONFIG)
   } catch (error) {
     console.error('HTML sanitization error:', error)
     return '' // Return empty string if sanitization fails

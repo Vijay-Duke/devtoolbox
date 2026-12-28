@@ -11,7 +11,13 @@ A Hono.js-powered server providing Server-Sent Events (SSE) for real-time tempor
 - **Inbox Management**: Create, monitor, and cleanup temporary inboxes
 - **CORS Support**: Pre-configured for DevToolbox frontend
 
+## Email previews
+
+Previews keep basic HTML formatting and strip inline styles. Only images hosted on github.com, imgur.com, gravatar.com or their subdomains retain a source URL. Run `npm test` in this directory to check the preview policy.
+
 ## Quick Start
+
+Use Node.js 22.13 or later on the 22.x line, or Node.js 24 or newer.
 
 ```bash
 # Install dependencies
