@@ -63,24 +63,14 @@ jobs:
         fi
         echo "No sensitive files detected."
         
-    - name: Comment PR size warning
+    - name: Warn on large pull requests
       uses: actions/github-script@v7
-      if: github.event_name == 'pull_request'
       with:
         script: |
-          const { data: pr } = await github.rest.pulls.get({
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            pull_number: context.issue.number
-          });
-          
-          if (pr.additions + pr.deletions > 500) {
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: '⚠️ **Large PR Warning**: This PR changes more than 500 lines. Consider breaking it into smaller, focused changes for easier review.'
-            });
+          const { additions, deletions } = context.payload.pull_request
+          const size = additions + deletions
+          if (size > 500) {
+            core.warning(`This PR changes ${size} lines. Consider splitting it into smaller changes for review.`)
           }
 
   preview-deployment:
